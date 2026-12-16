@@ -1,0 +1,25 @@
+---
+// Root entry: detect the browser language and redirect to the right locale.
+// Static host, so detection happens client-side; noscript falls back to /pt/.
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>João Marcos — Consultoria de Engenharia</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://itismejao.github.io/pt/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://itismejao.github.io/pt/" />
+    <link rel="alternate" hreflang="en" href="https://itismejao.github.io/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://itismejao.github.io/pt/" />
+    <script is:inline>
+      (function () {
+        var l = (navigator.language || 'pt').toLowerCase();
+        location.replace(l.indexOf('pt') === 0 ? '/pt/' : '/en/');
+      })();
+    </script>
+    <meta http-equiv="refresh" content="0; url=/pt/" />
+  </head>
+  <body></body>
+</html>

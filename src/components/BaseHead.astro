@@ -1,0 +1,64 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+}
+
+const { lang, title, description } = Astro.props;
+const site = Astro.site?.href.replace(/\/$/, '') ?? 'https://itismejao.github.io';
+const canonical = `${site}/${lang}/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'João Marcos de Siqueira Neto — Consultoria de Engenharia',
+  description,
+  url: canonical,
+  areaServed: 'Worldwide',
+  knowsAbout: [
+    'Security', 'SecOps', 'DevOps', 'Observability', 'CI/CD', 'Terraform',
+    'Cloud Infrastructure', 'Scalability', 'Performance', 'LLM cost optimization',
+  ],
+  provider: {
+    '@type': 'Person',
+    name: 'João Marcos de Siqueira Neto',
+    jobTitle: 'Tech Lead Back-End & DevOps',
+    url: site,
+    sameAs: [
+      'https://www.linkedin.com/in/joaomarcossneto',
+      'https://github.com/itismejao',
+    ],
+  },
+};
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<link rel="alternate" hreflang="pt-BR" href={`${site}/pt/`} />
+<link rel="alternate" hreflang="en" href={`${site}/en/`} />
+<link rel="alternate" hreflang="x-default" href={`${site}/pt/`} />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={lang === 'en' ? 'en_US' : 'pt_BR'} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#0A0E0C" />
+
+<link rel="preload" href="/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/jbmono-400.woff2" as="font" type="font/woff2" crossorigin />
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

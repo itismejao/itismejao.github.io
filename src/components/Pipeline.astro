@@ -1,0 +1,230 @@
+---
+import { STAGES } from '../data/stages';
+import { CASES } from '../data/cases';
+import { t, type Lang } from '../i18n/ui';
+import bookers from '../assets/logos/bookers.svg?raw';
+import stratesys from '../assets/logos/stratesys.svg?raw';
+import etus from '../assets/logos/etus.svg?raw';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const en = lang === 'en';
+
+const wa = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.03c-.25.69-1.45 1.32-1.99 1.37-.53.05-1.02.24-3.42-.72-2.89-1.14-4.73-4.1-4.87-4.29-.14-.19-1.17-1.55-1.17-2.96 0-1.41.74-2.1 1-2.39.25-.29.55-.36.74-.36.18 0 .37 0 .53.01.17.01.4-.06.62.48.25.6.84 2.07.91 2.22.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.17-.3.37-.42.5-.14.14-.29.29-.12.57.16.29.73 1.2 1.56 1.94 1.07.96 1.98 1.25 2.26 1.39.28.14.44.12.6-.07.18-.21.69-.81.88-1.09.18-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.21.53.32.07.12.07.66-.18 1.35Z"/></svg>`;
+
+const termData = JSON.stringify(STAGES.map((s) => ({ id: s.id, term: s.term })));
+---
+<header class="bar">
+  <div class="bar-in">
+    <span class="logo"><span class="sq"></span>cre8code<span class="wn">{t('wn', lang)}</span></span>
+    <div class="bar-right">
+      <div class="lng" role="group" aria-label="Idioma / Language">
+        <a class={lang === 'pt' ? 'on' : ''} href="/pt/" hreflang="pt-BR">PT</a>
+        <a class={lang === 'en' ? 'on' : ''} href="/en/" hreflang="en">EN</a>
+      </div>
+      <a class="wbtn" href="https://wa.me/5562991751394" target="_blank" rel="noopener">
+        <Fragment set:html={wa} />
+        <span class="tx">WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="rail" aria-hidden="true">
+    <div class="rail-h">{t('rail-h', lang)}</div>
+    <div class="nodes" id="nodes">
+      {STAGES.map((s) => (
+        <a class="node" id={`node-${s.id}`} href={`#stage-${s.id}`}>
+          <span class="dotwrap"><span class="dot"></span></span>
+          <span class="nn"><b>{s.id}</b><span class="nm">{en ? s.name_en : s.name_pt}</span></span>
+        </a>
+      ))}
+      <a class="node" id="node-08" href="#shipped">
+        <span class="dotwrap"><span class="dot"></span></span>
+        <span class="nn"><b>08</b><span class="nm">{en ? 'in production' : 'em produção'}</span></span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="content">
+    <section class="hero">
+      <div>
+        <div class="readout">
+          <span class="k">env</span><span class="v">production</span>
+          <span class="k">stages</span><span class="v">7</span>
+          <span class="k">gate</span><span class="v g">secops</span>
+        </div>
+        <h1>{t('h1', lang)}</h1>
+        <p class="lead">{t('lead', lang)}</p>
+        <div class="ctas">
+          <a class="wbtn" href="https://wa.me/5562991751394" target="_blank" rel="noopener">
+            <Fragment set:html={wa} />
+            <span>{t('cta1', lang)}</span>
+          </a>
+          <a class="ghost" href="mailto:jm.siqueiraneto@gmail.com">{t('cta2', lang)}</a>
+        </div>
+      </div>
+      <div class="panel" aria-hidden="true">
+        <div class="panel-top"><span class="ttl">production pipeline</span><span class="pill">demo</span></div>
+        <div class="ov" id="ov">
+          {STAGES.map((s) => (
+            <div class="ov-row" id={`ov-${s.id}`}>
+              <span class="mk">○</span><span class="nm">{en ? s.name_en : s.name_pt}</span><span class="st">pending</span>
+            </div>
+          ))}
+        </div>
+        <div class="ov-foot"><span class="chk">✓</span><span>{t('ov-foot', lang)}</span></div>
+      </div>
+    </section>
+
+    <div id="stages">
+      {STAGES.map((s) => (
+        <section class="stage" id={`stage-${s.id}`} data-node={s.id}>
+          <div class="spec">
+            <div class="sid">{s.id}</div>
+            <div class="specbody">
+              <div class="role">{en ? s.role_en : s.role_pt}</div>
+              <h2>{en ? s.name_en : s.name_pt}</h2>
+              <p>{en ? s.desc_en : s.desc_pt}</p>
+              <div class="slug">{s.slug}</div>
+            </div>
+          </div>
+          <div class="term" aria-hidden="true">
+            <div class="term-top">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="tt">{s.tt}</span>
+              <span class="demo">demo</span>
+            </div>
+            <div class="term-body" id={`term-${s.id}`}></div>
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <section class="shipped" id="shipped" data-node="08">
+      <div class="sh-head">
+        <div class="role">{t('sh-role', lang)}</div>
+        <h2>{t('sh-h', lang)}</h2>
+        <p>{t('sh-sub', lang)}</p>
+      </div>
+      <div class="marquee" aria-label={en ? 'Clients' : 'Clientes'}>
+        <div class="mtrack" id="mtrack">
+          <span class="plogo"><img class="pimg" src="/logos/neo.png" alt="Neo Estech" width="88" height="42" /></span>
+          <span class="plogo" title="Bookers International" set:html={bookers}></span>
+          <span class="plogo" title="Stratesys" set:html={stratesys}></span>
+          <span class="plogo plogo-etus" title="Etus" set:html={etus}></span>
+          <span class="plogo"><img class="pimg" src="/logos/agricola.png" alt="Agrícola Alvorada" width="130" height="30" /></span>
+          <span class="plogo"><img class="pimg" src="/logos/tri7.png" alt="Tri7" width="130" height="30" /></span>
+          <span class="plogo"><img class="pimg" src="/logos/novomundo.png" alt="Novo Mundo" width="148" height="16" /></span>
+          <span class="plogo"><img class="pimg" src="/logos/onerpm.png" alt="OneRPM" width="84" height="30" /></span>
+        </div>
+      </div>
+      <div class="cases">
+        {CASES.map((c) => (
+          <article class="case">
+            <span class="cmark">✓</span>
+            <div class="cbody">
+              <div class="cslug">{c.slug}</div>
+              <h3>{en ? c.t_en : c.t_pt}</h3>
+              <p>{en ? c.d_en : c.d_pt}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="pend"><b>{t('sh-pendtag', lang)}</b> <span>{t('sh-pend', lang)}</span></div>
+    </section>
+  </div>
+</div>
+
+<script type="application/json" id="term-data" set:html={termData}></script>
+
+<script>
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dataEl = document.getElementById('term-data');
+  const terms = dataEl && dataEl.textContent ? JSON.parse(dataEl.textContent) : [];
+  const termMap = new Map(terms.map((x) => [x.id, x.term]));
+
+  function typeTerm(el, seq) {
+    if (!el || el.dataset.done) return;
+    el.dataset.done = '1';
+    el.textContent = '';
+    if (reduce) {
+      for (const [c, tx] of seq) {
+        const s = document.createElement('span');
+        s.className = c;
+        if (c !== 'caret') s.textContent = tx;
+        el.appendChild(s);
+      }
+      return;
+    }
+    let i = 0;
+    (function step() {
+      if (i >= seq.length) return;
+      const [c, tx] = seq[i++];
+      const s = document.createElement('span');
+      s.className = c;
+      if (c !== 'caret') s.textContent = tx;
+      el.appendChild(s);
+      let d = tx && tx.indexOf('\n') >= 0 ? 140 : 70;
+      if (c === 'p' || c === 'ok') d = 200;
+      setTimeout(step, d);
+    })();
+  }
+
+  function runOverview() {
+    const rows = document.querySelectorAll('.ov-row');
+    rows.forEach((r, idx) => {
+      setTimeout(() => {
+        r.classList.add('done');
+        const mk = r.querySelector('.mk');
+        if (mk) mk.textContent = '✓';
+        const st = r.querySelector('.st');
+        if (st) st.textContent = 'passed';
+      }, reduce ? 0 : 380 + idx * 260);
+    });
+  }
+
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const id = e.target.getAttribute('data-node');
+        if (id && termMap.has(id)) typeTerm(document.getElementById('term-' + id), termMap.get(id));
+        document.querySelectorAll('.node').forEach((nd) => {
+          const nid = nd.id.replace('node-', '');
+          if (nid < id) nd.className = 'node passed';
+          else if (nid === id) nd.className = 'node active';
+          else nd.className = 'node';
+        });
+        const cn = document.getElementById('node-' + id);
+        if (cn) cn.scrollIntoView({ block: 'nearest' });
+      });
+    },
+    { threshold: 0.3, rootMargin: '-10% 0px -40% 0px' }
+  );
+  document.querySelectorAll('.stage, #shipped').forEach((s) => obs.observe(s));
+
+  const mtrack = document.getElementById('mtrack');
+  if (mtrack) mtrack.innerHTML += mtrack.innerHTML;
+
+  const panel = document.querySelector('.panel');
+  if (reduce) {
+    runOverview();
+  } else if (panel) {
+    const ho = new IntersectionObserver(
+      (es) => {
+        es.forEach((e) => {
+          if (e.isIntersecting) {
+            runOverview();
+            ho.disconnect();
+          }
+        });
+      },
+      { threshold: 0.4 }
+    );
+    ho.observe(panel);
+  }
+</script>

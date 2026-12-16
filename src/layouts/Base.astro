@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+import BaseHead from '../components/BaseHead.astro';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+}
+
+const { lang, title, description } = Astro.props;
+const htmlLang = lang === 'en' ? 'en' : 'pt-BR';
+const rights = lang === 'en' ? 'All rights reserved.' : 'Todos os direitos reservados.';
+---
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <BaseHead lang={lang} title={title} description={description} />
+  </head>
+  <body>
+    <slot />
+    <footer class="foot">
+      <div class="foot-in">
+        <span>© 2026 João M. S. Neto · <span class="g">all systems operational</span></span>
+        <span class="foot-links">
+          <a href="mailto:jm.siqueiraneto@gmail.com">email</a>
+          <a href="https://www.linkedin.com/in/joaomarcossneto" target="_blank" rel="noopener">linkedin</a>
+          <a href="https://github.com/itismejao" target="_blank" rel="noopener">github</a>
+        </span>
+      </div>
+    </footer>
+    <style>
+      .foot-links { display: inline-flex; gap: 18px; }
+      .foot-links a { transition: color 0.18s ease; }
+      .foot-links a:hover { color: var(--pass); }
+    </style>
+  </body>
+</html>
