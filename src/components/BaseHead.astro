@@ -8,13 +8,13 @@ interface Props {
 }
 
 const { lang, title, description } = Astro.props;
-const site = Astro.site?.href.replace(/\/$/, '') ?? 'https://itismejao.github.io';
+const site = Astro.site?.href.replace(/\/$/, '') ?? 'https://keepalive.work';
 const canonical = `${site}/${lang}/`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  name: 'João Marcos de Siqueira Neto — Consultoria de Engenharia',
+  name: 'Keepalive — Consultoria de Engenharia',
   description,
   url: canonical,
   areaServed: 'Worldwide',
@@ -47,6 +47,7 @@ const jsonLd = {
 <link rel="alternate" hreflang="x-default" href={`${site}/pt/`} />
 
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Keepalive" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
